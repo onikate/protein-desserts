@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Десертів На Сушці | Інтерактивна Презентація</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFF0F5',
+                        'cream-dark': '#FFE0EC',
+                        ink: '#111111',
+                        terracotta: '#FF00A0',
+                        'terracotta-dark': '#C8007E',
+                        espresso: '#2A1A1F',
+                        sand: '#FFCCE1'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    
+    <style>
+        body {
+            background-color: #FFF0F5;
+            color: #111111;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+        .magazine-grid {
+            background-image: radial-gradient(#FF00A0 0.6px, transparent 0.6px);
+            background-size: 20px 20px;
+            opacity: 0.15;
+        }
+        .slide-shadow {
+            box-shadow: 0 20px 40px -15px rgba(255, 0, 160, 0.25);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF00A0;
+            border-radius: 4px;
+        }
+        .custom-checkbox:checked {
+            background-color: #FF00A0;
+            border-color: #FF00A0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-terracotta selection:text-white">
+
+    <header class="sticky top-0 z-40 bg-[#FFF0F5]/90 backdrop-blur-md border-b border-sand transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" onclick="switchTab('presentation')" class="flex items-center gap-2 group">
+                <span class="w-10 h-10 rounded-full bg-terracotta text-white flex items-center justify-center font-editorial font-bold text-xl group-hover:scale-105 transition-transform">50</span>
+                <div class="flex flex-col">
+                    <span class="font-editorial text-lg font-bold tracking-wider uppercase text-ink leading-tight">ДЕСЕРТІВ NA СУШЦІ</span>
+                    <span class="text-[10px] tracking-widest text-terracotta uppercase font-bold">ПОВНА ПРЕЗЕНТАЦІЯ</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 font-medium text-sm">
+                <button onclick="switchTab('presentation')" id="nav-presentation" class="px-4 py-2 rounded-full transition-all text-terracotta bg-cream-dark font-semibold">
+                    <i class="fa-solid fa-layer-group mr-1.5"></i>Презентація
+                </button>
+                <button onclick="switchTab('catalog')" id="nav-catalog" class="px-4 py-2 rounded-full transition-all text-ink/70 hover:text-terracotta hover:bg-cream-dark">
+                    <i class="fa-solid fa-utensils mr-1.5"></i>Каталог (50)
+                </button>
+                <button onclick="switchTab('secrets')" id="nav-secrets" class="px-4 py-2 rounded-full transition-all text-ink/70 hover:text-terracotta hover:bg-cream-dark">
+                    <i class="fa-solid fa-lightbulb mr-1.5"></i>Секрети
+                </button>
+            </nav>
+
+            <!-- Favorites Button -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleFavoritesModal()" class="relative bg-ink text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 hover:bg-terracotta transition-colors shadow-md">
+                    <i class="fa-solid fa-heart text-terracotta group-hover:text-white"></i>
+                    <span class="hidden sm:inline">Збережені</span>
+                    <span id="fav-count" class="bg-terracotta text-white text-xs px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section id="tab-presentation" class="py-6 lg:py-10 px-4 max-w-6xl mx-auto">
+            
+            <!-- Slide Controller Top Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 bg-white p-4 rounded-2xl border border-sand shadow-sm">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta bg-cream-dark px-3 py-1 rounded-full">Презентаційний режим</span>
+                    <span id="slide-counter-text" class="text-xs font-semibold text-ink/60">Слайд 1 з 6</span>
+                </div>
+
+                <!-- Slide Dots -->
+                <div class="flex justify-center items-center gap-2">
+                    <button onclick="goToSlide(1)" id="dot-1" class="h-2.5 rounded-full transition-all w-8 bg-terracotta"></button>
+                    <button onclick="goToSlide(2)" id="dot-2" class="h-2.5 rounded-full transition-all w-2.5 bg-sand hover:bg-terracotta/50"></button>
+                    <button onclick="goToSlide(3)" id="dot-3" class="h-2.5 rounded-full transition-all w-2.5 bg-sand hover:bg-terracotta/50"></button>
+                    <button onclick="goToSlide(4)" id="dot-4" class="h-2.5 rounded-full transition-all w-2.5 bg-sand hover:bg-terracotta/50"></button>
+                    <button onclick="goToSlide(5)" id="dot-5" class="h-2.5 rounded-full transition-all w-2.5 bg-sand hover:bg-terracotta/50"></button>
+                    <button onclick="goToSlide(6)" id="dot-6" class="h-2.5 rounded-full transition-all w-2.5 bg-sand hover:bg-terracotta/50"></button>
+                </div>
+
+                <!-- Prev / Next Controls -->
+                <div class="flex items-center gap-2">
+                    <button onclick="prevSlide()" class="px-3 py-1.5 bg-cream hover:bg-cream-dark text-ink rounded-xl text-xs font-bold transition-colors">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> Назад
+                    </button>
+                    <button onclick="nextSlide()" class="px-3 py-1.5 bg-terracotta hover:bg-terracotta-dark text-white rounded-xl text-xs font-bold transition-colors">
+                        Далі <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SLIDE CONTAINER -->
+            <div class="relative min-h-[580px]">
+                
+                <!-- SLIDE 1: Cover Page -->
+                <div id="slide-1" class="slide-shadow bg-white rounded-3xl border border-sand overflow-hidden relative min-h-[580px] flex flex-col md:flex-row">
+                    <div class="absolute inset-0 magazine-grid pointer-events-none"></div>
+                    
+                    <div class="p-8 lg:p-12 md:w-1/2 flex flex-col justify-between z-10">
+                        <div>
+                            <div class="inline-flex items-center gap-2 bg-cream-dark border border-sand px-4 py-1.5 rounded-full text-xs font-bold text-terracotta uppercase tracking-wider mb-6">
+                                <i class="fa-solid fa-fire-flame-curved"></i> Фаза жироспалення & Сушки
+                            </div>
+                            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-[1.1] mb-6">
+                                50 Десертів <br><span class="text-terracotta italic font-normal">на сушці</span>
+                            </h1>
+                            <p class="text-ink/80 text-base sm:text-lg mb-8 max-w-md">
+                                Повна презентація кулінарної збірки: максимум білку, нуль цукру, мінімум жирів та повна відсутність зривів.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="grid grid-cols-3 gap-3 mb-8 border-t border-b border-sand py-4 text-center">
+                                <div>
+                                    <span class="block text-xl font-bold text-terracotta font-editorial">15-30g</span>
+                                    <span class="text-xs text-ink/60 font-medium">Білку / порція</span>
+                                </div>
+                                <div class="border-l border-r border-sand">
+                                    <span class="block text-xl font-bold text-terracotta font-editorial">Low</span>
+                                    <span class="text-xs text-ink/60 font-medium">Калорійність</span>
+                                </div>
+                                <div>
+                                    <span class="block text-xl font-bold text-terracotta font-editorial">10-15 хв</span>
+                                    <span class="text-xs text-ink/60 font-medium">Швидкий час</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-4">
+                                <button onclick="nextSlide()" class="bg-terracotta hover:bg-terracotta-dark text-white px-8 py-4 rounded-2xl font-bold text-base shadow-lg transition-all flex items-center gap-3">
+                                    Розпочати огляд презентації <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:w-1/2 relative min-h-[300px] md:min-h-full bg-cream-dark flex items-center justify-center p-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=80" alt="Protein Dessert" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-white via-transparent to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: Problem & Solution -->
+                <div id="slide-2" class="hidden slide-shadow bg-white rounded-3xl border border-sand p-8 lg:p-12 relative min-h-[580px]">
+                    <div class="absolute inset-0 magazine-grid pointer-events-none"></div>
+                    <div class="max-w-4xl mx-auto">
+                        <span class="text-terracotta font-bold text-xs uppercase tracking-widest block mb-2">Слайд 2: Аналіз ринку та проблеми</span>
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink mb-6">Чому 90% людей зриваються під час сушки?</h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div class="p-6 bg-red-50/50 rounded-2xl border border-red-200">
+                                <h3 class="font-editorial font-bold text-xl text-red-700 mb-3"><i class="fa-solid fa-circle-xmark mr-2"></i> Проблема дієт</h3>
+                                <ul class="space-y-3 text-sm text-ink/80">
+                                    <li>• <strong>Одноманітне харчування:</strong> Суха грудка та гречка викликають психологічне відторгнення.</li>
+                                    <li>• <strong>Сильна тяга до солодкого:</strong> Дефіцит калорій підсилює бажання з'їсти десерт.</li>
+                                    <li>• <strong>Втрата м'язів:</strong> Брак смачного білка супроводжується катаболізмом.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-6 bg-green-50/50 rounded-2xl border border-green-200">
+                                <h3 class="font-editorial font-bold text-xl text-green-700 mb-3"><i class="fa-solid fa-circle-check mr-2"></i> Рішення книги</h3>
+                                <ul class="space-y-3 text-sm text-ink/80">
+                                    <li>• <strong>Десерти без провини:</strong> 50 рецептів, що повністю задовольняють тягу до солодкого.</li>
+                                    <li>• <strong>Захист м'язової маси:</strong> 15-30г білка на порцію для підтримки ситості.</li>
+                                    <li>• <strong>Стабільний прогрес:</strong> Відсутність цукру запобігає стрибкам інсуліну.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-cream rounded-2xl border border-sand text-center">
+                            <p class="font-editorial italic text-terracotta font-semibold text-base">"Головна мета — зробити схуднення комфортним і смачним способом життя."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: Author & Philosophy -->
+                <div id="slide-3" class="hidden slide-shadow bg-white rounded-3xl border border-sand p-8 lg:p-12 relative min-h-[580px]">
+                    <div class="absolute inset-0 magazine-grid pointer-events-none"></div>
+                    <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-10">
+                        <div class="md:w-5/12 relative">
+                            <div class="w-full h-80 sm:h-[420px] rounded-2xl overflow-hidden border-4 border-white shadow-xl">
+                                <img src="IMG_4571_2.jpg" onerror="this.onerror=null; this.src='IMG_4571.jpg';" alt="Автор" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        
+                        <div class="md:w-7/12">
+                            <span class="text-terracotta font-bold text-xs uppercase tracking-widest block mb-2">Слайд 3: Авторський підхід</span>
+                            <h2 class="font-editorial text-3xl font-bold text-ink mb-4">Філософія харчування без самокатування</h2>
+                            <p class="text-ink/80 text-sm mb-4 leading-relaxed">
+                                Ця книга була розроблена на основі наукових принципів нутриціології та практичного досвіду підготовки до фази жироспалення.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 my-6">
+                                <div class="p-3 bg-cream rounded-xl border border-sand">
+                                    <span class="block font-bold text-terracotta text-lg">100%</span>
+                                    <span class="text-xs text-ink/70">Без докорів сумління</span>
+                                </div>
+                                <div class="p-3 bg-cream rounded-xl border border-sand">
+                                    <span class="block font-bold text-terracotta text-lg">0g</span>
+                                    <span class="text-xs text-ink/70">Доданого цукру</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: 4 Secrets -->
+                <div id="slide-4" class="hidden slide-shadow bg-white rounded-3xl border border-sand p-8 lg:p-12 relative min-h-[580px]">
+                    <div class="absolute inset-0 magazine-grid pointer-events-none"></div>
+                    <div class="max-w-4xl mx-auto">
+                        <span class="text-terracotta font-bold text-xs uppercase tracking-widest block mb-2">Слайд 4: Кулінарна інженерія</span>
+                        <h2 class="font-editorial text-3xl font-bold text-ink mb-6">4 Секрети приготування десертів на сушці</h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="p-5 bg-cream rounded-2xl border border-sand">
+                                <span class="w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center font-bold text-sm mb-3">1</span>
+                                <h3 class="font-editorial font-bold text-lg mb-2">Білкова основа</h3>
+                                <p class="text-xs text-ink/70 leading-relaxed">Використання знежиреного сиру (0%), яєчних білків та сироваткового ізоляту для доведення білка до 30г на порцію.</p>
+                            </div>
+
+                            <div class="p-5 bg-cream rounded-2xl border border-sand">
+                                <span class="w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center font-bold text-sm mb-3">2</span>
+                                <h3 class="font-editorial font-bold text-lg mb-2">Підсолоджувачі 0 ккал</h3>
+                                <p class="text-xs text-ink/70 leading-relaxed">Сукралоза, стевія та еритрітол забезпечують природний солодкий смак без підвищення глюкози в крові.</p>
+                            </div>
+
+                            <div class="p-5 bg-cream rounded-2xl border border-sand">
+                                <span class="w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center font-bold text-sm mb-3">3</span>
+                                <h3 class="font-editorial font-bold text-lg mb-2">Розумні вуглеводи</h3>
+                                <p class="text-xs text-ink/70 leading-relaxed">Вівсяні висівки та кукурудзяний крохмаль у мінімальних дозах замість стандартного пшеничного борошна.</p>
+                            </div>
+
+                            <div class="p-5 bg-cream rounded-2xl border border-sand">
+                                <span class="w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center font-bold text-sm mb-3">4</span>
+                                <h3 class="font-editorial font-bold text-lg mb-2">Об'єм & Текстура</h3>
+                                <p class="text-xs text-ink/70 leading-relaxed">Желатин, агар-агар та збиті білки створюють повітряну структуру і дарують тривале відчуття насичення.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: Comparative Table -->
+                <div id="slide-5" class="hidden slide-shadow bg-white rounded-3xl border border-sand p-8 lg:p-12 relative min-h-[580px]">
+                    <div class="absolute inset-0 magazine-grid pointer-events-none"></div>
+                    <div class="max-w-4xl mx-auto">
+                        <span class="text-terracotta font-bold text-xs uppercase tracking-widest block mb-2">Слайд 5: Порівняльний аналіз</span>
+                        <h2 class="font-editorial text-3xl font-bold text-ink mb-6">Класичні десерти VS Десерти на сушці</h2>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-cream border-b border-sand text-ink">
+                                        <th class="p-3 font-bold">Тип десерту</th>
+                                        <th class="p-3 font-bold">Калорії</th>
+                                        <th class="p-3 font-bold">Білки</th>
+                                        <th class="p-3 font-bold">Жири</th>
+                                        <th class="p-3 font-bold">Вуглеводи</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-sand/50">
+                                        <td class="p-3 font-medium">Класичний Тірамісу</td>
+                                        <td class="p-3 text-red-600 font-bold">450 ккал</td>
+                                        <td class="p-3">5g</td>
+                                        <td class="p-3">28g</td>
+                                        <td class="p-3">45g</td>
+                                    </tr>
+                                    <tr class="bg-cream-dark/40 border-b border-sand">
+                                        <td class="p-3 font-bold text-terracotta">Фітнес-Тірамісу (#6)</td>
+                                        <td class="p-3 font-bold text-green-600">175 ккал</td>
+                                        <td class="p-3 font-bold">26g</td>
+                                        <td class="p-3 font-bold">2g</td>
+                                        <td class="p-3 font-bold">13g</td>
+                                    </tr>
+                                    <tr class="border-b border-sand/50">
+                                        <td class="p-3 font-medium">Звичайний Брауні</td>
+                                        <td class="p-3 text-red-600 font-bold">420 ккал</td>
+                                        <td class="p-3">4g</td>
+                                        <td class="p-3">22g</td>
+                                        <td class="p-3">50g</td>
+                                    </tr>
+                                    <tr class="bg-cream-dark/40 border-b border-sand">
+                                        <td class="p-3 font-bold text-terracotta">Протеїновий Брауні (#32)</td>
+                                        <td class="p-3 font-bold text-green-600">195 ккал</td>
+                                        <td class="p-3 font-bold">26g</td>
+                                        <td class="p-3 font-bold">3g</td>
+                                        <td class="p-3 font-bold">15g</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6: Conclusion -->
+                <div id="slide-6" class="hidden slide-shadow bg-white rounded-3xl border border-sand p-8 lg:p-12 relative min-h-[580px] text-center flex flex-col justify-center items-center">
+                    <div class="absolute inset-0 magazine-grid pointer-events-none"></div>
+                    <div class="max-w-2xl mx-auto">
+                        <span class="text-terracotta font-bold text-xs uppercase tracking-widest block mb-2">Підсумок презентації</span>
+                        <h2 class="font-editorial text-4xl sm:text-5xl font-bold text-ink mb-6">Готові до смачного жироспалення?</h2>
+                        <p class="text-ink/80 text-base mb-8">
+                            Переходьте до каталогу та обирайте свій перший десерт вже сьогодні!
+                        </p>
+                        <button onclick="switchTab('catalog')" class="bg-terracotta hover:bg-terracotta-dark text-white px-10 py-4 rounded-2xl font-bold text-lg shadow-xl transition-transform hover:scale-105">
+                            Відкрити всі 50 рецептів <i class="fa-solid fa-utensils ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="tab-catalog" class="hidden py-8 px-4 max-w-7xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 mb-8 border border-sand shadow-sm">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                    <div class="relative w-full lg:w-80">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-ink/40"></i>
+                        <input type="text" id="search-input" oninput="filterRecipes()" placeholder="Пошук рецепту або складника..." class="w-full pl-11 pr-4 py-3 bg-cream rounded-2xl border border-sand focus:outline-none focus:border-terracotta text-sm">
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2 w-full lg:w-auto">
+                        <button onclick="setCategory('all')" id="cat-all" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-terracotta text-white">Всі (50)</button>
+                        <button onclick="setCategory('syrmy')" id="cat-syrmy" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-cream text-ink/70 hover:bg-cream-dark">Сирні</button>
+                        <button onclick="setCategory('jelly')" id="cat-jelly" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-cream text-ink/70 hover:bg-cream-dark">Желейні</button>
+                        <button onclick="setCategory('baking')" id="cat-baking" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-cream text-ink/70 hover:bg-cream-dark">Випічка</button>
+                        <button onclick="setCategory('icecream')" id="cat-icecream" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-cream text-ink/70 hover:bg-cream-dark">Морозиво</button>
+                        <button onclick="setCategory('bars')" id="cat-bars" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-cream text-ink/70 hover:bg-cream-dark">Батончики</button>
+                    </div>
+
+                    <div class="w-full lg:w-auto flex items-center justify-end">
+                        <select id="sort-select" onchange="filterRecipes()" class="bg-cream border border-sand rounded-2xl px-4 py-3 text-xs font-semibold text-ink focus:outline-none focus:border-terracotta">
+                            <option value="id">Сортування: За номером</option>
+                            <option value="protein-desc">Найбільше білка</option>
+                            <option value="kcal-asc">Найменше калорій</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="recipe-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <section id="tab-secrets" class="hidden py-8 lg:py-12 px-4 max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-terracotta font-bold text-xs uppercase tracking-widest block mb-2">Експертні поради</span>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-bold mb-4">СЕКРЕТИ ДЕСЕРТІВ НА СУШЦІ</h2>
+            </div>
+            <div class="space-y-6">
+                <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta text-white flex items-center justify-center font-bold text-xl shrink-0">1</div>
+                    <p class="text-sm leading-relaxed text-ink/80">Використовуйте знежирений сир (0%), яєчні білки та ізолят сироваткового білка для забезпечення максимальної білкової цінності.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta text-white flex items-center justify-center font-bold text-xl shrink-0">2</div>
+                    <p class="text-sm leading-relaxed text-ink/80">Обирайте натуральні замінники цукру з нульовим глікемічним індексом для запобігання затримці рідини.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Containers -->
+    <div id="recipe-modal" class="fixed inset-0 z-50 hidden bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-2xl rounded-3xl border border-sand overflow-hidden shadow-2xl relative my-8">
+            <div class="relative h-64 w-full bg-cream-dark">
+                <img id="modal-img" src="" alt="Recipe" class="w-full h-full object-cover">
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 text-ink flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <h2 id="modal-title" class="font-editorial text-2xl font-bold mb-4 text-ink"></h2>
+                <div id="modal-ingredients" class="space-y-2 mb-4"></div>
+                <div id="modal-steps" class="space-y-2 text-sm text-ink/80"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 6;
+
+        function goToSlide(slideNum) {
+            currentSlide = slideNum;
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                const dot = document.getElementById(`dot-${i}`);
+                if (slide) slide.classList.add('hidden');
+                if (dot) dot.className = 'h-2.5 rounded-full transition-all w-2.5 bg-sand hover:bg-terracotta/50';
+            }
+            const activeSlide = document.getElementById(`slide-${currentSlide}`);
+            const activeDot = document.getElementById(`dot-${currentSlide}`);
+            if (activeSlide) activeSlide.classList.remove('hidden');
+            if (activeDot) activeDot.className = 'h-2.5 rounded-full transition-all w-8 bg-terracotta';
+            
+            document.getElementById('slide-counter-text').textContent = `Слайд ${currentSlide} з ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) goToSlide(currentSlide + 1);
+            else goToSlide(1);
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) goToSlide(currentSlide - 1);
+            else goToSlide(totalSlides);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        const recipes = [
+            { id: 1, title: "Протеїновий запечений сирник", category: "syrmy", kcal: 195, protein: 28, fat: 3, carbs: 14, image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80", ingredients: ["200g сир 0-2%", "1 яєчний білок", "15g протеїн (ваніль)", "10g крохмаль"], steps: ["Збийте сир з білком.", "Додайте протеїн і крохмаль.", "Запікайте 25 хв при 170°C."] },
+            { id: 2, title: "Шоколадний сирний мус", category: "syrmy", kcal: 160, protein: 25, fat: 2, carbs: 10, image: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80", ingredients: ["180g м'який сир 0%", "10g какао", "15g протеїн (шоколад)"], steps: ["Збийте блендером до пишності.", "Охолодіть у холодильнику."] }
+        ];
+
+        let favorites = [];
+
+        function switchTab(tabId) {
+            ['presentation', 'catalog', 'secrets'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            if (tabId === 'catalog') filterRecipes();
+        }
+
+        function filterRecipes() {
+            const grid = document.getElementById('recipe-grid');
+            grid.innerHTML = recipes.map(r => `
+                <div class="bg-white rounded-3xl p-5 border border-sand">
+                    <img src="${r.image}" class="w-full h-40 object-cover rounded-2xl mb-3">
+                    <h3 class="font-editorial font-bold text-lg mb-2">${r.title}</h3>
+                    <p class="text-xs text-terracotta font-bold">${r.kcal} ккал | ${r.protein}g білка</p>
+                </div>
+            `).join('');
+        }
+
+        window.onload = function() {
+            goToSlide(1);
+        };
+    </script>
+</body>
+</html>
